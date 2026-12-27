@@ -1,0 +1,291 @@
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     1
+
+                                                             First_
+                                        Obs    Last_Name     Name         Salary
+
+                                          1    Zhou          Tom          108255
+                                          2    Dawes         Wilson        87975
+                                          3    Elvish        Irenie        26600
+                                          4    Ngan          Christina     27475
+                                          5    Hotstone      Kimiko        26190
+                                          6    Daymond       Lucian        26480
+                                          7    Hofmeister    Fong          32040
+                                          8    Denny         Satyakam      26780
+                                          9    Clarkson      Sharryn       28100
+                                         10    Kletschkus    Monica        30890
+                                         11    Roebuck       Alvin         30070
+                                         12    Billington    Kareen        24025
+                                         13    Haskett       Marcel            .
+                                         14    Gaebler       Rosie        111850
+                                                                          ======
+                                                                          586730
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     2
+
+                                                First_
+                                  Last_Name     Name         Country      Job_Title
+
+                                  Elvish        Irenie         AU       Sales Rep. II
+                                  Ngan          Christina      AU       Sales Rep. II
+                                  Hotstone      Kimiko         AU       Sales Rep. I
+                                  Daymond       Lucian         AU       Sales Rep. I
+                                  Hofmeister    Fong           AU       Sales Rep. IV
+                                  Denny         Satyakam       AU       Sales Rep. II
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     3
+
+                                             First_
+                               Last_Name     Name         Country    Job_Title
+
+                               Zhou          Tom            AU       Sales Manager
+                               Dawes         Wilson         AU       Sales Manager
+                               Elvish        Irenie         AU       Sales Rep. II
+                               Ngan          Christina      AU       Sales Rep. II
+                               Hotstone      Kimiko         AU       Sales Rep. I
+                               Daymond       Lucian         AU       Sales Rep. I
+                               Hofmeister    Fong           AU       Sales Rep. IV
+                               Denny         Satyakam       AU       Sales Rep. II
+                               Kletschkus    Monica         US       Sales Rep. IV
+                               Roebuck       Alvin          US       Sales Rep. III
+                               Billington    Kareen         UK       Sales Rep. I
+                               Haskett       Marcel         UK       Senior Sales Manager
+                               Gaebler       Rosie          UK       Chief Sales Officer
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     4
+
+ Customer_                Customer_ Customer_                          Customer_
+     ID    Customer_Name   Gender    Country  Customer_Group           Age_Group  Customer_Type
+
+      5    Cornelia Krahl     F        DE     Orion Club members      15-30 years Orion Club members low activity
+     11    Elke Wallstab      F        DE     Orion Club Gold members 15-30 years Orion Club Gold members high activit
+     12    David Black        M        AU     Orion Club members      15-30 years Orion Club members medium activity
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     5
+
+        Employee_   First_                                                                         Birth_
+  Obs       ID      Name        Last_Name    Gender   Salary   Job_Title              Country        Date   Hire_Date
+
+    1     120131    Marcel      Haskett        M           .   Senior Sales Manager     UK      30NOV1964   01MAR2002
+    2     120130    Kareen      Billington     F       24025   Sales Rep. I             UK      05JUL1959   01DEC1995
+    3     120123    Kimiko      Hotstone       F       26190   Sales Rep. I             AU      28SEP1964   01OCT1985
+    4     120124    Lucian      Daymond        M       26480   Sales Rep. I             AU      13MAR1969   01JUN1979
+    5     120121    Irenie      Elvish         F       26600   Sales Rep. II            AU      02AUG1944   01JAN1974
+    6     120126    Satyakam    Denny          M       26780   Sales Rep. II            AU      18FEB1974   01OCT1992
+    7     120122    Christina   Ngan           F       27475   Sales Rep. II            AU      27JUL1954   01JUL1978
+    8     120127    Sharryn     Clarkson       F       28100   Sales Rep. II            us      19JUN1974   01FEB1989
+    9     120129    Alvin       Roebuck        M       30070   Sales Rep. III           US      15JAN1969   01OCT1996
+   10     120128    Monica      Kletschkus     F       30890   Sales Rep. IV            US      21MAY1954   01JAN1991
+   11     120125    Fong        Hofmeister     M       32040   Sales Rep. IV            AU      20FEB1944   01FEB1990
+   12     120103    Wilson      Dawes          M       87975   Sales Manager            AU      22JAN1949   01JAN1974
+   13     120102    Tom         Zhou           M      108255   Sales Manager            AU      11AUG1969   01JUN1993
+   14     120132    Rosie       Gaebler        F      111850   Chief Sales Officer      UK      04MAR1949   01JAN2003
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     6
+
+        Employee_   First_                                                                         Birth_
+  Obs       ID      Name        Last_Name    Gender   Salary   Job_Title              Country        Date   Hire_Date
+
+    1     120102    Tom         Zhou           M      108255   Sales Manager            AU      11AUG1969   01JUN1993
+    2     120103    Wilson      Dawes          M       87975   Sales Manager            AU      22JAN1949   01JAN1974
+    3     120125    Fong        Hofmeister     M       32040   Sales Rep. IV            AU      20FEB1944   01FEB1990
+    4     120122    Christina   Ngan           F       27475   Sales Rep. II            AU      27JUL1954   01JUL1978
+    5     120126    Satyakam    Denny          M       26780   Sales Rep. II            AU      18FEB1974   01OCT1992
+    6     120121    Irenie      Elvish         F       26600   Sales Rep. II            AU      02AUG1944   01JAN1974
+    7     120124    Lucian      Daymond        M       26480   Sales Rep. I             AU      13MAR1969   01JUN1979
+    8     120123    Kimiko      Hotstone       F       26190   Sales Rep. I             AU      28SEP1964   01OCT1985
+    9     120132    Rosie       Gaebler        F      111850   Chief Sales Officer      UK      04MAR1949   01JAN2003
+   10     120130    Kareen      Billington     F       24025   Sales Rep. I             UK      05JUL1959   01DEC1995
+   11     120131    Marcel      Haskett        M           .   Senior Sales Manager     UK      30NOV1964   01MAR2002
+   12     120128    Monica      Kletschkus     F       30890   Sales Rep. IV            US      21MAY1954   01JAN1991
+   13     120129    Alvin       Roebuck        M       30070   Sales Rep. III           US      15JAN1969   01OCT1996
+   14     120127    Sharryn     Clarkson       F       28100   Sales Rep. II            us      19JUN1974   01FEB1989
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     7
+
+------------------------------------------------------ Country=AU ------------------------------------------------------
+
+              Employee_    First_                                                             Birth_
+       Obs        ID       Name         Last_Name     Gender    Salary      Job_Title           Date    Hire_Date
+
+         1      120102     Tom          Zhou            M       108255    Sales Manager    11AUG1969    01JUN1993
+         2      120103     Wilson       Dawes           M        87975    Sales Manager    22JAN1949    01JAN1974
+         3      120125     Fong         Hofmeister      M        32040    Sales Rep. IV    20FEB1944    01FEB1990
+         4      120122     Christina    Ngan            F        27475    Sales Rep. II    27JUL1954    01JUL1978
+         5      120126     Satyakam     Denny           M        26780    Sales Rep. II    18FEB1974    01OCT1992
+         6      120121     Irenie       Elvish          F        26600    Sales Rep. II    02AUG1944    01JAN1974
+         7      120124     Lucian       Daymond         M        26480    Sales Rep. I     13MAR1969    01JUN1979
+         8      120123     Kimiko       Hotstone        F        26190    Sales Rep. I     28SEP1964    01OCT1985
+
+------------------------------------------------------ Country=UK ------------------------------------------------------
+
+            Employee_    First_                                                                 Birth_
+     Obs        ID        Name     Last_Name     Gender    Salary    Job_Title                    Date    Hire_Date
+
+       9      120132     Rosie     Gaebler         F       111850    Chief Sales Officer     04MAR1949    01JAN2003
+      10      120130     Kareen    Billington      F        24025    Sales Rep. I            05JUL1959    01DEC1995
+      11      120131     Marcel    Haskett         M            .    Senior Sales Manager    30NOV1964    01MAR2002
+
+------------------------------------------------------ Country=US ------------------------------------------------------
+
+               Employee_    First_                                                           Birth_
+        Obs        ID        Name     Last_Name     Gender    Salary      Job_Title            Date    Hire_Date
+
+         12      120128     Monica    Kletschkus      F        30890    Sales Rep. IV     21MAY1954    01JAN1991
+         13      120129     Alvin     Roebuck         M        30070    Sales Rep. III    15JAN1969    01OCT1996
+
+------------------------------------------------------ Country=us ------------------------------------------------------
+
+               Employee_    First_                                                          Birth_
+        Obs        ID       Name       Last_Name    Gender    Salary      Job_Title           Date    Hire_Date
+
+         14      120127     Sharryn    Clarkson       F        28100    Sales Rep. II    19JUN1974    01FEB1989
+
+
+                                                 Orion Star Sales Staff            06:39 Sunday, December 27, 2026     8
+                                                     Salary Report
+
+                                               Employee_
+                                        Obs        ID       Last_Name     Salary
+
+                                          1      120102     Zhou          108255
+                                          2      120103     Dawes          87975
+                                          3      120121     Elvish         26600
+                                          4      120122     Ngan           27475
+                                          5      120123     Hotstone       26190
+                                          6      120124     Daymond        26480
+                                          7      120125     Hofmeister     32040
+                                          8      120126     Denny          26780
+                                          9      120127     Clarkson       28100
+                                         10      120128     Kletschkus     30890
+                                         11      120129     Roebuck        30070
+                                         12      120130     Billington     24025
+                                         13      120131     Haskett            .
+                                         14      120132     Gaebler       111850
+
+
+                                                      Confidential
+
+                                                 Orion Star Sales Staff            06:39 Sunday, December 27, 2026     9
+                                                     Salary Report
+
+                           Employee_    First_
+                    Obs        ID       Name         Last_Name     Job_Title               Hire_Date
+
+                      1      120102     Tom          Zhou          Sales Manager           01JUN1993
+                      2      120103     Wilson       Dawes         Sales Manager           01JAN1974
+                      3      120121     Irenie       Elvish        Sales Rep. II           01JAN1974
+                      4      120122     Christina    Ngan          Sales Rep. II           01JUL1978
+                      5      120123     Kimiko       Hotstone      Sales Rep. I            01OCT1985
+                      6      120124     Lucian       Daymond       Sales Rep. I            01JUN1979
+                      7      120125     Fong         Hofmeister    Sales Rep. IV           01FEB1990
+                      8      120126     Satyakam     Denny         Sales Rep. II           01OCT1992
+                      9      120127     Sharryn      Clarkson      Sales Rep. II           01FEB1989
+                     10      120128     Monica       Kletschkus    Sales Rep. IV           01JAN1991
+                     11      120129     Alvin        Roebuck       Sales Rep. III          01OCT1996
+                     12      120130     Kareen       Billington    Sales Rep. I            01DEC1995
+                     13      120131     Marcel       Haskett       Senior Sales Manager    01MAR2002
+                     14      120132     Rosie        Gaebler       Chief Sales Officer     01JAN2003
+
+
+                                                      Confidential
+
+                                                 Orion Star Sales Staff            06:39 Sunday, December 27, 2026    10
+                                                     Salary Report
+
+                                               Employee_
+                                        Obs        ID       Last_Name     Salary
+
+                                          1      120102     Zhou          108255
+                                          2      120103     Dawes          87975
+                                          3      120121     Elvish         26600
+                                          4      120122     Ngan           27475
+                                          5      120123     Hotstone       26190
+                                          6      120124     Daymond        26480
+                                          7      120125     Hofmeister     32040
+                                          8      120126     Denny          26780
+                                          9      120127     Clarkson       28100
+                                         10      120128     Kletschkus     30890
+                                         11      120129     Roebuck        30070
+                                         12      120130     Billington     24025
+                                         13      120131     Haskett            .
+                                         14      120132     Gaebler       111850
+
+
+                                                      Confidential
+
+                                                  Employee Information             06:39 Sunday, December 27, 2026    11
+
+                           Employee_    First_
+                    Obs        ID       Name         Last_Name     Job_Title               Hire_Date
+
+                      1      120102     Tom          Zhou          Sales Manager           01JUN1993
+                      2      120103     Wilson       Dawes         Sales Manager           01JAN1974
+                      3      120121     Irenie       Elvish        Sales Rep. II           01JAN1974
+                      4      120122     Christina    Ngan          Sales Rep. II           01JUL1978
+                      5      120123     Kimiko       Hotstone      Sales Rep. I            01OCT1985
+                      6      120124     Lucian       Daymond       Sales Rep. I            01JUN1979
+                      7      120125     Fong         Hofmeister    Sales Rep. IV           01FEB1990
+                      8      120126     Satyakam     Denny         Sales Rep. II           01OCT1992
+                      9      120127     Sharryn      Clarkson      Sales Rep. II           01FEB1989
+                     10      120128     Monica       Kletschkus    Sales Rep. IV           01JAN1991
+                     11      120129     Alvin        Roebuck       Sales Rep. III          01OCT1996
+                     12      120130     Kareen       Billington    Sales Rep. I            01DEC1995
+                     13      120131     Marcel       Haskett       Senior Sales Manager    01MAR2002
+                     14      120132     Rosie        Gaebler       Chief Sales Officer     01JAN2003
+
+
+                                                      Confidential
+
+                                                 Orion Star Sales Staff            06:39 Sunday, December 27, 2026    12
+                                                     Salary Report
+
+                                                 Sales                  Annual
+                                         Obs      ID      Last Name     Salary
+
+                                           1    120102    Zhou          108255
+                                           2    120103    Dawes          87975
+                                           3    120121    Elvish         26600
+                                           4    120122    Ngan           27475
+                                           5    120123    Hotstone       26190
+                                           6    120124    Daymond        26480
+                                           7    120125    Hofmeister     32040
+                                           8    120126    Denny          26780
+                                           9    120127    Clarkson       28100
+                                          10    120128    Kletschkus     30890
+                                          11    120129    Roebuck        30070
+                                          12    120130    Billington     24025
+                                          13    120131    Haskett            .
+                                          14    120132    Gaebler       111850
+
+
+                                                      Confidential
+
+                                                 Orion Star Sales Staff            06:39 Sunday, December 27, 2026    13
+                                                     Salary Report
+
+                                                                         Annual
+                                        Obs    Sales ID    Last Name     Salary
+
+                                          1     120102     Zhou          108255
+                                          2     120103     Dawes          87975
+                                          3     120121     Elvish         26600
+                                          4     120122     Ngan           27475
+                                          5     120123     Hotstone       26190
+                                          6     120124     Daymond        26480
+                                          7     120125     Hofmeister     32040
+                                          8     120126     Denny          26780
+                                          9     120127     Clarkson       28100
+                                         10     120128     Kletschkus     30890
+                                         11     120129     Roebuck        30070
+                                         12     120130     Billington     24025
+                                         13     120131     Haskett            .
+                                         14     120132     Gaebler       111850
+
+
+                                                      Confidential

@@ -1,0 +1,300 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the Orion practice library is not in this repo: a small stand-in library with the same column names */
+5          libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c00cf55f68f74912aa29212805b801b1
+6
+7          data orion.sales;
+8             length Employee_ID 8 First_Name $ 12 Last_Name $ 15 Gender $ 1 Salary 8
+9                    Job_Title $ 22 Country $ 2 Birth_Date 8 Hire_Date 8;
+10            format Birth_Date Hire_Date date9.;
+11            input Employee_ID First_Name $ Last_Name $ Gender $ Salary Job_Title & Country $ Birth_Date :date9. Hire_Date :date9.;
+12         datalines;
+27         ;
+28         run;
+
+NOTE: The data set ORION.SALES has 14 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data orion.staff;
+31            length Employee_ID 8 Salary 8 Birth_Date 8;
+32            format Birth_Date date9.;
+33            input Employee_ID Salary Birth_Date :date9.;
+34         datalines;
+41         ;
+42         run;
+
+NOTE: The data set ORION.STAFF has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         data orion.customer;
+45            length Customer_Name $ 22 Birth_Date 8;
+46            format Birth_Date date9.;
+47            input Customer_Name & Birth_Date :date9.;
+48         datalines;
+55         ;
+56         run;
+
+NOTE: The data set ORION.CUSTOMER has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         data orion.customer_dim;
+59            length Customer_ID 8 Customer_Name $ 22 Customer_FirstName $ 12 Customer_LastName $ 15
+60                   Customer_Gender $ 1 Customer_Country $ 2 Customer_Group $ 30 Customer_Age_Group $ 12
+61                   Customer_Type $ 36 Customer_BirthDate 8 Customer_Age 8;
+62            format Customer_BirthDate date9.;
+63            infile datalines dlm='|';
+64            input Customer_ID Customer_FirstName $ Customer_LastName $ Customer_Gender $ Customer_Country $
+65                  Customer_Group $ Customer_Age_Group $ Customer_Type $ Customer_BirthDate :date9. Customer_Age;
+66            Customer_Name = catx(' ', Customer_FirstName, Customer_LastName);
+67         datalines;
+75         ;
+76         run;
+
+NOTE: The data set ORION.CUSTOMER_DIM has 7 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         data orion.nonsales;
+79            length Employee_ID 8 First $ 12 Last $ 15 Gender $ 1;
+80            input Employee_ID First $ Last $ Gender $;
+81         datalines;
+87         ;
+88         run;
+
+NOTE: The data set ORION.NONSALES has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         data orion.country;
+91            length Country $ 2 Country_Name $ 20;
+92            input Country $ Country_Name &;
+93         datalines;
+97         ;
+98         run;
+
+NOTE: The data set ORION.COUNTRY has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100        /****************************************************
+101        Lesson 9: Manipulating Data
+102        *****************************************************/
+103
+104
+105        /************************
+106        1. Using SAS Functions */
+107
+108        /* Creating Variables by Using Functions */
+109        DATA WORK.comp;
+110            SET orion.sales;
+111            Bonus=500; /* create a numeric constant variable */
+112
+113            * Compensation=Salary+Bonus; /*opt1 - calculate value*/
+114            /* If one of these variables contains a missing value,
+115            the expression evaluates to missing,
+116            and a missing value is assigned to Compensation. */
+117
+118            Compensation=SUM(Salary,Bonus); /*opt2 - use SAS sum function */
+119            /* The SUM function ignores missing values,
+120            so if an argument has a missing value,
+121            the result of the SUM function
+122            is the sum of the nonmissing values.*/
+123
+124            BonusMonth=MONTH(Hire_Date); /* use SAS-date function*/
+125            /*  the MONTH function extracts the month of hire from Hire_Date
+126            and returns a number from 1 to 12. */
+127        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.COMP has 14 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+128
+129        /* SAS-date functions
+130        date function:      value extracted:    value returned:
+131        YEAR(SAS-date)      the year            a four-digit year
+132        QTR(SAS-date)       the quarter         a num: 1 to 4
+133        MONTH(SAS-date)     the month           a num: 1 to 12
+134        DAY(SAS-date)       the day of M        a num: 1 to 31
+135        WEEKDAY(SAS-date)   the day of W        a num: 1 to 7
+136                                                1=SUN, 2=MON,...
+137        TODAY(), DATE() returns the current date
+138        MDY(month,day,year) r. a date with numeric month, day, year
+139        */
+140
+141        PROC PRINT DATA=work.comp;
+142           VAR Employee_ID First_Name Last_Name
+143               Salary Bonus Compensation BonusMonth;
+144        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.COMP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145
+146
+147        /* Add a DROP statement to remove columns*/
+148
+149        /* The DROP statement is a compile-time-only statement.
+150        SAS sets a drop flag for the dropped variables,
+151        but the variables are in the PDV and, therefore,
+152        are available for processing.*/
+153
+154        data work.comp;
+155           set orion.sales;
+156           DROP Gender Salary /* can drop Salary, even I use it
+157                                to calculate Compensation var*/
+158                Job_Title Country
+159                Birth_Date Hire_Date;
+160           Bonus=500;
+161           Compensation=sum(Salary,Bonus);
+162           BonusMonth=month(Hire_Date);
+163        run;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.COMP has 14 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+164        PROC PRINT DATA=work.comp;
+165           VAR Employee_ID First_Name Last_Name
+166               Bonus Compensation BonusMonth;
+167        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.COMP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+168
+169        /*---PRACTICE 1---*/
+170        DATA work.increase;
+171            SET   orion.staff;
+172            KEEP  Employee_ID Salary Birth_Date
+173                  Increase NewSalary BdayQtr;
+174            Increase=Salary*0.1;
+175            NewSalary=SUM(Salary,Increase);
+176            BdayQtr=QTR(Birth_Date);
+177
+178            FORMAT Salary Increase NewSalary comma8.;
+179                  /*permanent format to display with commas */
+180        RUN;
+
+NOTE: There were 6 observations read from the data set ORION.STAFF.
+NOTE: The data set WORK.INCREASE has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+181        PROC PRINT DATA=work.increase LABEL noobs;
+182        RUN;
+
+NOTE: There were 6 observations read from the data set WORK.INCREASE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184        /*---PRACTICE 2---*/
+185        DATA work.birthday;
+186            SET   orion.customer;
+187            KEEP  Customer_Name Birth_Date Bday2012
+188                  BdayDOW2012 Age2012;
+189
+190            Bday2012=MDY(MONTH(Birth_Date),DAY(Birth_Date),2012);
+191            BdayDOW2012=WEEKDAY(Bday2012); /* day of the week of Bday2012*/
+192            Age2012=(Bday2012-Birth_Date)/365.25;
+193
+194            FORMAT Bday2012 date9.
+195                   Age2012 3. ;
+196                  /* formats: date9. == e.g.09JUL2012, 3. == e.g.102 */
+197        RUN;
+
+NOTE: There were 6 observations read from the data set ORION.CUSTOMER.
+NOTE: The data set WORK.BIRTHDAY has 6 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+198        PROC PRINT DATA=work.birthday noobs;
+199        RUN;
+
+NOTE: There were 6 observations read from the data set WORK.BIRTHDAY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201        /*---PRACTICE 3---*/
+202        /* Practice: Using the CATX and INTCK Functions
+203        to Create Variables*/
+204        data work.employees;
+205           set orion.sales;
+206           FullName=catx(' ',First_Name,Last_Name);
+207           /*use the CATX function to create the new variable FullName,
+208           which is the combination of First_Name, a space,
+209           and Last_Name*/
+210
+211           Yrs2012=intck('year',Hire_Date,'01JAN2012'd);
+212           /*use the INTCK function to create the new variable Yrs2012,
+213           which is the number of years between January 1, 2012,
+214           and Hire_Date*/
+215
+216           FORMAT Hire_Date ddmmyy10.; /*date with a two-digit day, two-digit month, and a four-digit year*/
+217           LABEL Yrs2012='Years of Employment in 2012';
+218        run;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.EMPLOYEES has 14 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+219        PROC PRINT DATA=work.employees label;
+220           VAR FullName Hire_Date Yrs2012;
+
+NOTE: There were 14 observations read from the data set WORK.EMPLOYEES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_sas_functions",
+  "source_file": "P1_ManipulatingData.sas",
+  "source_blob_sha": "248f1f45b8c904c96a8f3d402bad79f5403a1792",
+  "source_commit": "01bff9245fac3e42ae42708b929d0c4016cd4e04",
+  "notes": "Unmodified copy of section 1 (functions, DROP, practice 1-3), lines 1-121; autoexec adds a small stand-in orion library (same column names) because the Orion practice files are not in the repo."
+}

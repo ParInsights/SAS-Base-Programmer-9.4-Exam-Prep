@@ -1,0 +1,446 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the Orion practice library is not in this repo: a small stand-in library with the same column names */
+5          libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f4b7b9a76f744ceba3bd8a6e2a59220d
+6
+7          data orion.sales;
+8             length Employee_ID 8 First_Name $ 12 Last_Name $ 15 Gender $ 1 Salary 8
+9                    Job_Title $ 22 Country $ 2 Birth_Date 8 Hire_Date 8;
+10            format Birth_Date Hire_Date date9.;
+11            input Employee_ID First_Name $ Last_Name $ Gender $ Salary Job_Title & Country $ Birth_Date :date9. Hire_Date :date9.;
+12         datalines;
+27         ;
+28         run;
+
+NOTE: The data set ORION.SALES has 14 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data orion.staff;
+31            length Employee_ID 8 Salary 8 Birth_Date 8;
+32            format Birth_Date date9.;
+33            input Employee_ID Salary Birth_Date :date9.;
+34         datalines;
+41         ;
+42         run;
+
+NOTE: The data set ORION.STAFF has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         data orion.customer;
+45            length Customer_Name $ 22 Birth_Date 8;
+46            format Birth_Date date9.;
+47            input Customer_Name & Birth_Date :date9.;
+48         datalines;
+55         ;
+56         run;
+
+NOTE: The data set ORION.CUSTOMER has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         data orion.customer_dim;
+59            length Customer_ID 8 Customer_Name $ 22 Customer_FirstName $ 12 Customer_LastName $ 15
+60                   Customer_Gender $ 1 Customer_Country $ 2 Customer_Group $ 30 Customer_Age_Group $ 12
+61                   Customer_Type $ 36 Customer_BirthDate 8 Customer_Age 8;
+62            format Customer_BirthDate date9.;
+63            infile datalines dlm='|';
+64            input Customer_ID Customer_FirstName $ Customer_LastName $ Customer_Gender $ Customer_Country $
+65                  Customer_Group $ Customer_Age_Group $ Customer_Type $ Customer_BirthDate :date9. Customer_Age;
+66            Customer_Name = catx(' ', Customer_FirstName, Customer_LastName);
+67         datalines;
+75         ;
+76         run;
+
+NOTE: The data set ORION.CUSTOMER_DIM has 7 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         data orion.nonsales;
+79            length Employee_ID 8 First $ 12 Last $ 15 Gender $ 1;
+80            input Employee_ID First $ Last $ Gender $;
+81         datalines;
+87         ;
+88         run;
+
+NOTE: The data set ORION.NONSALES has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         data orion.country;
+91            length Country $ 2 Country_Name $ 20;
+92            input Country $ Country_Name &;
+93         datalines;
+97         ;
+98         run;
+
+NOTE: The data set ORION.COUNTRY has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100
+101        /***************************
+102        2. Conditional Processing */
+103
+104        /* 2.1 Assigning Values Conditionally  */
+105        /* conditions are mutually exclusive, so only one condition can be true*/
+106        DATA WORK.comp;
+107           SET orion.sales;
+108           IF Job_Title='Sales Rep. IV' THEN
+109              Bonus=1000;
+110           IF Job_Title='Sales Manager' THEN
+111              Bonus=1500;
+112           IF Job_Title='Senior Sales Manager' THEN
+113              Bonus=2000;
+114           IF Job_Title='Chief Sales Officer' THEN
+115              Bonus=2500;
+116        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.COMP has 14 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+117        PROC PRINT DATA=work.comp;
+118           VAR Last_Name Job_Title Bonus;
+119        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.COMP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120
+121        /* 2.2 Using ELSE IF and Compound Conditions */
+122        DATA WORK.comp;
+123           SET orion.sales;
+124           IF Job_Title='Sales Rep. III' or
+125              Job_Title='Sales Rep. IV' THEN
+126              Bonus=1000;
+127           ELSE IF Job_Title='Sales Manager' THEN
+128              Bonus=1500;
+129           ELSE IF Job_Title='Senior Sales Manager' THEN
+130              Bonus=2000;
+131           ELSE IF Job_Title='Chief Sales Officer' THEN
+132              Bonus=2500;
+133           ELSE Bonus=500; /* final option*/
+134        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.COMP has 14 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+135
+136        PROC PRINT DATA=work.comp;
+137           VAR Last_Name Job_Title Bonus;
+138        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.COMP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140
+141        /***************************
+142        3. Assign values to variables conditionally */
+143
+144        /* 3.1 Using IF-THEN/ELSE Statements */
+145        DATA WORK.bonus;
+146           SET orion.sales;
+147           IF Country='US' THEN Bonus=500;
+148           ELSE Bonus=300;
+149        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.BONUS has 14 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150        PROC PRINT DATA=work.bonus;
+151           VAR First_Name Last_Name Country Bonus;
+152        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.BONUS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153
+154        /* 3.2 Solving a problem of 'US' and 'us' codes in the data set */
+155        DATA WORK.bonus;
+156           SET orion.sales;
+157           * IF Country='US' or 'us' THEN Bonus=500;
+158           /*opt1 - add both version of Country code*/
+159           * IF Country IN ('US', 'Us', 'us') THEN Bonus=500;
+160           /*opt2 - use the IN operator and all versions of Country code*/
+161           IF UPCASE(Country)='US' THEN Bonus=500;
+162           /*opt3 - use the UPCASE function to convert
+163           all letters in an argument to uppercase*/
+164           /* opt4 - clean the data before checking the value in your IF-THEN*/
+165           * Country=UPCASE(Country);
+166           * IF Country='US' or 'us' THEN Bonus=500;
+167
+168           ELSE Bonus=300;
+169        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.BONUS has 14 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+170        PROC PRINT DATA=work.bonus;
+171           VAR First_Name Last_Name Country Bonus;
+172        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.BONUS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+173
+174
+175        /********************************************************
+176        4. Creating Two Variables Conditionally with a DO group*/
+177
+178        /* 4.1 Assign values to two or more variables based on one condition*/
+179        /*  The IF-THEN/ELSE statements allow for only one executable statement.*/
+180        DATA WORK.bonus;
+181           SET orion.sales;
+182           IF Country='US' THEN
+183              DO;  /*use a DO group for multiple executable statements*/
+184                 Bonus=500;
+185                 Freq='Once a Year';
+186              END; /*use a END to close a DO group */
+187           ELSE IF Country='AU' THEN
+188              DO;
+189                 Bonus=300; /*create 'deduced by SAS' a standard numeric variable (8 bytes) */
+190                 Freq='Twice a Year'; /*create 'deduced by SAS' a standard character variable
+191                                      (with a length of first value -
+192                                      here: 'Once a Year' = 11 characters)
+193                                      It will be too small for next string 'Twice a Year' (12) */
+194              END;
+195        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.BONUS has 14 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+196        PROC PRINT DATA=work.bonus;
+197           VAR First_Name Last_Name Country Bonus Freq;
+198        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.BONUS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200
+201        /**************************
+202        5. Adjusting the Program to avoid values be truncated*/
+203
+204        /* 5.1 Control the length of character variables using the LENGTH statement*/
+205        DATA WORK.bonus;
+206           SET orion.sales;
+207           LENGTH Freq $ 12; /* declare the byte size of a character variable (12 char) -*/
+208           IF Country='US' THEN
+209              do;
+210                 Bonus=500;
+211                 Freq='Once a Year';
+212              end;
+213           ELSE IF Country='AU' THEN
+214              do;
+215                 Bonus=300;
+216                 Freq='Twice a Year';
+217              end;
+218        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.BONUS has 14 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+219        /* In the DATA step, the first reference to a variable determines its length.
+220        The first reference to a new variable can be in a LENGTH statement,
+221        an assignment statement, or another statement such as an INPUT statement.
+222        After a variable is created in the PDV, the length of the variable's first value
+223        doesn't matter.*/
+224        PROC PRINT DATA=work.bonus;
+225           VAR First_Name Last_Name Country Bonus Freq;
+226        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.BONUS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+227
+228        /* 5.2 Set variables' values also for all OTHER CASES*/
+229        DATA WORK.bonus;
+230           SET orion.sales;
+231           LENGTH Freq $ 12;
+232           IF Country='US' THEN
+233              do;
+234                 Bonus=500;
+235                 Freq='Once a Year';
+236              end;
+237           ELSE do; /* set this values for all OTHER CASES */
+238                 Bonus=300;
+239                 Freq='Twice a Year';
+240              end;
+241        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.BONUS has 14 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+242        PROC PRINT DATA=work.bonus;
+243           VAR First_Name Last_Name Country
+244               Bonus Freq;
+245        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.BONUS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+246
+247        /*--- PRACTICE 2 ---*/
+248        DATA work.season;
+249           SET orion.customer_dim;
+250           LENGTH Promo2 $ 6; /* declare the size of a character variable*/
+251           Quarter=qtr(Customer_BirthDate);
+252           IF Quarter=1 then Promo='Winter';
+253           else IF Quarter=2 then Promo='Spring';
+254           else IF Quarter=3 then Promo='Summer';
+255           else IF Quarter=4 then Promo='Fall';
+256           IF Customer_Age>=18 and Customer_Age<=25
+257              THEN Promo2='YA';
+258           ELSE IF Customer_Age>=65
+259              THEN Promo2='Senior';
+260           /* Promo2 should have a missing value
+261           for all other customers*/
+262
+263           keep Customer_FirstName Customer_LastName
+264                Customer_BirthDate Customer_Age
+265                Promo Promo2;
+266        RUN;
+
+NOTE: There were 7 observations read from the data set ORION.CUSTOMER_DIM.
+NOTE: The data set WORK.SEASON has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+267
+268        PROC PRINT DATA=work.season;
+269           VAR Customer_FirstName Customer_LastName
+270               Customer_BirthDate Promo
+271               Customer_Age Promo2;
+272        run;
+
+NOTE: There were 7 observations read from the data set WORK.SEASON.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+273
+274        /*--- PRACTICE 3 ---*/
+275        /* Practice: Using WHEN Statements in a SELECT Group
+276        to Create Variables Conditionally */
+277
+278        /* The SELECT statement executes one of several statements
+279        or groups of statements. The SELECT statement begins a SELECT group.
+280        SELECT groups contain WHEN statements that identify SAS statements
+281        that are executed when a particular condition is true.
+282        Use at least one WHEN statement in a SELECT group.
+283        An optional OTHERWISE statement specifies a statement to be executed
+284        if no WHEN condition is met. An END statement ends a SELECT group. */
+285
+286        DATA work.gifts;
+287           SET orion.nonsales;
+288           LENGTH Gift1 $ 6 Gift2 $ 10; /* declare the sizes of character variables*/
+289           SELECT(Gender);
+290              WHEN('F') do;
+291                 Gift1='Scarf';
+292                 Gift2='Pedometer';
+293              END;
+294              WHEN('M') do;
+295                 Gift1='Gloves';
+296                 Gift2='Money Clip';
+297              END;
+298              OTHERWISE DO;
+299                 Gift1='Coffee';
+300                 Gift2='Calendar';
+301              END;
+302              END;
+303        RUN;
+
+NOTE: There were 5 observations read from the data set ORION.NONSALES.
+NOTE: The data set WORK.GIFTS has 5 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+304        PROC PRINT DATA=work.gifts noobs;
+305          VAR Employee_ID	First	Last	Gender	Gift1	Gift2;
+306        RUN;
+
+NOTE: There were 5 observations read from the data set WORK.GIFTS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

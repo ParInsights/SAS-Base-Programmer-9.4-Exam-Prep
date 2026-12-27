@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-27T06:39:26.951446Z",
+  "_captured_run_id": "r_c00cf55f68f74912aa29212805b801b1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.COMP has 14 observations",
+    "The data set WORK.INCREASE has 6 observations",
+    "The data set WORK.BIRTHDAY has 6 observations",
+    "The data set WORK.EMPLOYEES has 14 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

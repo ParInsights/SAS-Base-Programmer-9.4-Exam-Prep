@@ -1,0 +1,89 @@
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     1
+
+                       Employee_    First_                                                        Bonus
+                Obs        ID       Name         Last_Name     Salary    Bonus    Compensation    Month
+
+                  1      120102     Tom          Zhou          108255     500        108755          6
+                  2      120103     Wilson       Dawes          87975     500         88475          1
+                  3      120121     Irenie       Elvish         26600     500         27100          1
+                  4      120122     Christina    Ngan           27475     500         27975          7
+                  5      120123     Kimiko       Hotstone       26190     500         26690         10
+                  6      120124     Lucian       Daymond        26480     500         26980          6
+                  7      120125     Fong         Hofmeister     32040     500         32540          2
+                  8      120126     Satyakam     Denny          26780     500         27280         10
+                  9      120127     Sharryn      Clarkson       28100     500         28600          2
+                 10      120128     Monica       Kletschkus     30890     500         31390          1
+                 11      120129     Alvin        Roebuck        30070     500         30570         10
+                 12      120130     Kareen       Billington     24025     500         24525         12
+                 13      120131     Marcel       Haskett            .     500           500          3
+                 14      120132     Rosie        Gaebler       111850     500        112350          1
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     2
+
+                            Employee_    First_                                              Bonus
+                     Obs        ID       Name         Last_Name     Bonus    Compensation    Month
+
+                       1      120102     Tom          Zhou           500        108755          6
+                       2      120103     Wilson       Dawes          500         88475          1
+                       3      120121     Irenie       Elvish         500         27100          1
+                       4      120122     Christina    Ngan           500         27975          7
+                       5      120123     Kimiko       Hotstone       500         26690         10
+                       6      120124     Lucian       Daymond        500         26980          6
+                       7      120125     Fong         Hofmeister     500         32540          2
+                       8      120126     Satyakam     Denny          500         27280         10
+                       9      120127     Sharryn      Clarkson       500         28600          2
+                      10      120128     Monica       Kletschkus     500         31390          1
+                      11      120129     Alvin        Roebuck        500         30570         10
+                      12      120130     Kareen       Billington     500         24525         12
+                      13      120131     Marcel       Haskett        500           500          3
+                      14      120132     Rosie        Gaebler        500        112350          1
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     3
+
+                           Employee_                   Birth_                     New    Bday
+                               ID         Salary         Date    Increase      Salary     Qtr
+
+                             120101      163,040    18AUG1980      16,304     179,344      3
+                             120104       46,230    11JAN1973       4,623      50,853      1
+                             120105       27,110    22FEB1986       2,711      29,821      1
+                             120106       28,145    12MAY1976       2,815      30,960      2
+                             120107       26,970    29SEP1982       2,697      29,667      3
+                             120108       29,350    31DEC1960       2,935      32,285      4
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     4
+
+                                                   Birth_                   Bday
+                           Customer_Name             Date     Bday2012    DOW2012    Age2012
+
+                           James Kvarniq        27JUN1978    27JUN2012       4          34
+                           Sandrina Stephano    09JUL1983    09JUL2012       2          29
+                           Cornelia Krahl       27FEB1978    27FEB2012       2          34
+                           Karen Ballinger      18OCT1983    18OCT2012       5          29
+                           Elizabeth Myers      07MAR1975    07MAR2012       4          37
+                           Markus Sepke         17FEB1988    17FEB2012       6          24
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     5
+
+                                                                             Years of
+                                                                            Employment
+                                  Obs    FullName              Hire_Date      in 2012
+
+                                    1    Tom Zhou             01/06/1993        19
+                                    2    Wilson Dawes         01/01/1974        38
+                                    3    Irenie Elvish        01/01/1974        38
+                                    4    Christina Ngan       01/07/1978        34
+                                    5    Kimiko Hotstone      01/10/1985        27
+                                    6    Lucian Daymond       01/06/1979        33
+                                    7    Fong Hofmeister      01/02/1990        22
+                                    8    Satyakam Denny       01/10/1992        20
+                                    9    Sharryn Clarkson     01/02/1989        23
+                                   10    Monica Kletschkus    01/01/1991        21
+                                   11    Alvin Roebuck        01/10/1996        16
+                                   12    Kareen Billington    01/12/1995        17
+                                   13    Marcel Haskett       01/03/2002        10
+                                   14    Rosie Gaebler        01/01/2003         9
+

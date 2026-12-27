@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_detail_reports",
+  "source_file": "P1_DetailReportProduction.sas",
+  "source_blob_sha": "cd9fcc688076408fa8d8a2f9e2294fb506e4ffae",
+  "source_commit": "01bff9245fac3e42ae42708b929d0c4016cd4e04",
+  "notes": "Unmodified copy of all of the file; autoexec adds a small stand-in orion library (same column names) because the Orion practice files are not in the repo."
+}

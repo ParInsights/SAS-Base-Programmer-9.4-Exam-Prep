@@ -1,0 +1,170 @@
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     1
+
+                                   Obs    Last_Name     Job_Title               Bonus
+
+                                     1    Zhou          Sales Manager            1500
+                                     2    Dawes         Sales Manager            1500
+                                     3    Elvish        Sales Rep. II               .
+                                     4    Ngan          Sales Rep. II               .
+                                     5    Hotstone      Sales Rep. I                .
+                                     6    Daymond       Sales Rep. I                .
+                                     7    Hofmeister    Sales Rep. IV            1000
+                                     8    Denny         Sales Rep. II               .
+                                     9    Clarkson      Sales Rep. II               .
+                                    10    Kletschkus    Sales Rep. IV            1000
+                                    11    Roebuck       Sales Rep. III              .
+                                    12    Billington    Sales Rep. I                .
+                                    13    Haskett       Senior Sales Manager     2000
+                                    14    Gaebler       Chief Sales Officer      2500
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     2
+
+                                   Obs    Last_Name     Job_Title               Bonus
+
+                                     1    Zhou          Sales Manager            1500
+                                     2    Dawes         Sales Manager            1500
+                                     3    Elvish        Sales Rep. II             500
+                                     4    Ngan          Sales Rep. II             500
+                                     5    Hotstone      Sales Rep. I              500
+                                     6    Daymond       Sales Rep. I              500
+                                     7    Hofmeister    Sales Rep. IV            1000
+                                     8    Denny         Sales Rep. II             500
+                                     9    Clarkson      Sales Rep. II             500
+                                    10    Kletschkus    Sales Rep. IV            1000
+                                    11    Roebuck       Sales Rep. III           1000
+                                    12    Billington    Sales Rep. I              500
+                                    13    Haskett       Senior Sales Manager     2000
+                                    14    Gaebler       Chief Sales Officer      2500
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     3
+
+                                          First_
+                                   Obs    Name         Last_Name     Country    Bonus
+
+                                     1    Tom          Zhou            AU        300
+                                     2    Wilson       Dawes           AU        300
+                                     3    Irenie       Elvish          AU        300
+                                     4    Christina    Ngan            AU        300
+                                     5    Kimiko       Hotstone        AU        300
+                                     6    Lucian       Daymond         AU        300
+                                     7    Fong         Hofmeister      AU        300
+                                     8    Satyakam     Denny           AU        300
+                                     9    Sharryn      Clarkson        us        300
+                                    10    Monica       Kletschkus      US        500
+                                    11    Alvin        Roebuck         US        500
+                                    12    Kareen       Billington      UK        300
+                                    13    Marcel       Haskett         UK        300
+                                    14    Rosie        Gaebler         UK        300
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     4
+
+                                          First_
+                                   Obs    Name         Last_Name     Country    Bonus
+
+                                     1    Tom          Zhou            AU        300
+                                     2    Wilson       Dawes           AU        300
+                                     3    Irenie       Elvish          AU        300
+                                     4    Christina    Ngan            AU        300
+                                     5    Kimiko       Hotstone        AU        300
+                                     6    Lucian       Daymond         AU        300
+                                     7    Fong         Hofmeister      AU        300
+                                     8    Satyakam     Denny           AU        300
+                                     9    Sharryn      Clarkson        us        500
+                                    10    Monica       Kletschkus      US        500
+                                    11    Alvin        Roebuck         US        500
+                                    12    Kareen       Billington      UK        300
+                                    13    Marcel       Haskett         UK        300
+                                    14    Rosie        Gaebler         UK        300
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     5
+
+                                  First_
+                           Obs    Name         Last_Name     Country    Bonus       Freq
+
+                             1    Tom          Zhou            AU        300     Twice a Yea
+                             2    Wilson       Dawes           AU        300     Twice a Yea
+                             3    Irenie       Elvish          AU        300     Twice a Yea
+                             4    Christina    Ngan            AU        300     Twice a Yea
+                             5    Kimiko       Hotstone        AU        300     Twice a Yea
+                             6    Lucian       Daymond         AU        300     Twice a Yea
+                             7    Fong         Hofmeister      AU        300     Twice a Yea
+                             8    Satyakam     Denny           AU        300     Twice a Yea
+                             9    Sharryn      Clarkson        us          .
+                            10    Monica       Kletschkus      US        500     Once a Year
+                            11    Alvin        Roebuck         US        500     Once a Year
+                            12    Kareen       Billington      UK          .
+                            13    Marcel       Haskett         UK          .
+                            14    Rosie        Gaebler         UK          .
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     6
+
+                                  First_
+                           Obs    Name         Last_Name     Country    Bonus        Freq
+
+                             1    Tom          Zhou            AU        300     Twice a Year
+                             2    Wilson       Dawes           AU        300     Twice a Year
+                             3    Irenie       Elvish          AU        300     Twice a Year
+                             4    Christina    Ngan            AU        300     Twice a Year
+                             5    Kimiko       Hotstone        AU        300     Twice a Year
+                             6    Lucian       Daymond         AU        300     Twice a Year
+                             7    Fong         Hofmeister      AU        300     Twice a Year
+                             8    Satyakam     Denny           AU        300     Twice a Year
+                             9    Sharryn      Clarkson        us          .
+                            10    Monica       Kletschkus      US        500     Once a Year
+                            11    Alvin        Roebuck         US        500     Once a Year
+                            12    Kareen       Billington      UK          .
+                            13    Marcel       Haskett         UK          .
+                            14    Rosie        Gaebler         UK          .
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     7
+
+                                  First_
+                           Obs    Name         Last_Name     Country    Bonus        Freq
+
+                             1    Tom          Zhou            AU        300     Twice a Year
+                             2    Wilson       Dawes           AU        300     Twice a Year
+                             3    Irenie       Elvish          AU        300     Twice a Year
+                             4    Christina    Ngan            AU        300     Twice a Year
+                             5    Kimiko       Hotstone        AU        300     Twice a Year
+                             6    Lucian       Daymond         AU        300     Twice a Year
+                             7    Fong         Hofmeister      AU        300     Twice a Year
+                             8    Satyakam     Denny           AU        300     Twice a Year
+                             9    Sharryn      Clarkson        us        300     Twice a Year
+                            10    Monica       Kletschkus      US        500     Once a Year
+                            11    Alvin        Roebuck         US        500     Once a Year
+                            12    Kareen       Billington      UK        300     Twice a Year
+                            13    Marcel       Haskett         UK        300     Twice a Year
+                            14    Rosie        Gaebler         UK        300     Twice a Year
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     8
+
+                      Customer_First    Customer_Last    Customer_Birth              Customer_
+               Obs         Name             Name              Date         Promo        Age       Promo2
+
+                1        Cornelia         Krahl             27FEB1990      Winter        21       YA
+                2        Elke             Wallstab          18OCT1990      Fall          21       YA
+                3        David            Black             07MAR1993      Winter        21       YA
+                4        Markus           Sepke             17FEB1971      Winter        40
+                5        Tulio            Devereaux         12NOV1940      Fall          71       Senior
+                6        Robyn            Klem              31MAY1960      Spring        51
+                7        Sandrina         Stephano          09JUL1998      Summer        22       YA
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     9
+
+                          Employee_
+                              ID       First      Last          Gender    Gift1       Gift2
+
+                            120101     Patrick    Lu              M       Gloves    Money Clip
+                            120104     Kareen     Billington      F       Scarf     Pedometer
+                            120105     Liz        Nguyen          F       Scarf     Pedometer
+                            120106     Kenneth    Chen            M       Gloves    Money Clip
+                            120107     Michael    Dawes           U       Coffee    Calendar
+

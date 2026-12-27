@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-27T06:39:26.952861Z",
+  "_captured_run_id": "r_f4b7b9a76f744ceba3bd8a6e2a59220d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.GIFTS has 5 observations",
+    "The data set WORK.SEASON has 7 observations",
+    "The data set WORK.BONUS has 14 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

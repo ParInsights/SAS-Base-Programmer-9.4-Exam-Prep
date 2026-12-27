@@ -1,0 +1,346 @@
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                                                       Directory
+
+                              Libref         ORION
+                              Engine         PARQUET
+                              Physical Name  /tmp/work/r_abe67baf00064a98a142fc97697639d9
+                              Filename       /tmp/work/r_abe67baf00064a98a142fc97697639d9
+
+
+                                                 Member
+                                #  Name          Type    File Size  Last Modified
+
+                                1  COUNTRY       DATA          3KB  12/27/2026 06:39:17
+                                2  CUSTOMER      DATA          3KB  12/27/2026 06:39:17
+                                3  CUSTOMER_DIM  DATA         10KB  12/27/2026 06:39:17
+                                4  NONSALES      DATA          4KB  12/27/2026 06:39:17
+                                5  SALES         DATA          8KB  12/27/2026 06:39:17
+                                6  STAFF         DATA          3KB  12/27/2026 06:39:17
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.COUNTRY          Observations          3
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              12/27/2026 06:39:17    Observation Length    22
+                          Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                        Data Set Page Size  8192
+                                        Max Obs per Page    369
+                                        Filename            ././country.parquet
+                                        Release Created     1.5.149
+                                        Host Created        LINUX
+                                        Inode Number        3704749
+                                        Access Permission   rw-r--r--
+                                        File Size (bytes)   2140
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            1    Country         Char      2
+                                            2    Country_Name    Char     20
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.CUSTOMER         Observations          6
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              12/27/2026 06:39:17    Observation Length    32
+                          Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                        Data Set Page Size  8192
+                                        Max Obs per Page    254
+                                        Filename            ././customer.parquet
+                                        Release Created     1.5.149
+                                        Host Created        LINUX
+                                        Inode Number        3704746
+                                        Access Permission   rw-r--r--
+                                        File Size (bytes)   2247
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable         Type    Len    Format
+
+                                      2    Birth_Date       Num       8    DATE9.
+                                      1    Customer_Name    Char     22
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        ORION.CUSTOMER_DIM     Observations          7
+                         Member Type          DATA                   Variables             11
+                         Engine               PARQUET                Indexes               0
+                         Created              12/27/2026 06:39:17    Observation Length    160
+                         Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                      Data Set Page Size  16384
+                                      Max Obs per Page    102
+                                      Filename            ././customer_dim.parquet
+                                      Release Created     1.5.149
+                                      Host Created        LINUX
+                                      Inode Number        3704747
+                                      Access Permission   rw-r--r--
+                                      File Size (bytes)   9861
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                    #    Variable              Type    Len    Format
+
+                                   11    Customer_Age          Num       8
+                                    8    Customer_Age_Group    Char     12
+                                   10    Customer_BirthDate    Num       8    DATE9.
+                                    6    Customer_Country      Char      2
+                                    3    Customer_FirstName    Char     12
+                                    5    Customer_Gender       Char      1
+                                    7    Customer_Group        Char     30
+                                    1    Customer_ID           Num       8
+                                    4    Customer_LastName     Char     15
+                                    2    Customer_Name         Char     22
+                                    9    Customer_Type         Char     36
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.NONSALES         Observations          5
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              12/27/2026 06:39:17    Observation Length    40
+                          Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                        Data Set Page Size  8192
+                                        Max Obs per Page    203
+                                        Filename            ././nonsales.parquet
+                                        Release Created     1.5.149
+                                        Host Created        LINUX
+                                        Inode Number        3704748
+                                        Access Permission   rw-r--r--
+                                        File Size (bytes)   3584
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable       Type    Len
+
+                                            1    Employee_ID    Num       8
+                                            2    First          Char     12
+                                            4    Gender         Char      1
+                                            3    Last           Char     15
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     6
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.SALES            Observations          14
+                          Member Type          DATA                   Variables             9
+                          Engine               PARQUET                Indexes               0
+                          Created              12/27/2026 06:39:17    Observation Length    88
+                          Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                         Data Set Page Size  8192
+                                         Max Obs per Page    92
+                                         Filename            ././sales.parquet
+                                         Release Created     1.5.149
+                                         Host Created        LINUX
+                                         Inode Number        3704744
+                                         Access Permission   rw-r--r--
+                                         File Size (bytes)   7690
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable       Type    Len    Format
+
+                                       8    Birth_Date     Num       8    DATE9.
+                                       7    Country        Char      2
+                                       1    Employee_ID    Num       8
+                                       2    First_Name     Char     12
+                                       4    Gender         Char      1
+                                       9    Hire_Date      Num       8    DATE9.
+                                       6    Job_Title      Char     22
+                                       3    Last_Name      Char     15
+                                       5    Salary         Num       8
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     7
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.STAFF            Observations          6
+                          Member Type          DATA                   Variables             3
+                          Engine               PARQUET                Indexes               0
+                          Created              12/27/2026 06:39:17    Observation Length    24
+                          Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                         Data Set Page Size  8192
+                                         Max Obs per Page    338
+                                         Filename            ././staff.parquet
+                                         Release Created     1.5.149
+                                         Host Created        LINUX
+                                         Inode Number        3704745
+                                         Access Permission   rw-r--r--
+                                         File Size (bytes)   2742
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable       Type    Len    Format
+
+                                       3    Birth_Date     Num       8    DATE9.
+                                       1    Employee_ID    Num       8
+                                       2    Salary         Num       8
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     8
+
+                                                 The CONTENTS Procedure
+
+                                                       Directory
+
+                              Libref         ORION
+                              Engine         PARQUET
+                              Physical Name  /tmp/work/r_abe67baf00064a98a142fc97697639d9
+                              Filename       /tmp/work/r_abe67baf00064a98a142fc97697639d9
+
+
+                                                 Member
+                                #  Name          Type    File Size  Last Modified
+
+                                1  COUNTRY       DATA          3KB  12/27/2026 06:39:17
+                                2  CUSTOMER      DATA          3KB  12/27/2026 06:39:17
+                                3  CUSTOMER_DIM  DATA         10KB  12/27/2026 06:39:17
+                                4  NONSALES      DATA          4KB  12/27/2026 06:39:17
+                                5  SALES         DATA          8KB  12/27/2026 06:39:17
+                                6  STAFF         DATA          3KB  12/27/2026 06:39:17
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026     9
+
+                                            Obs    Country    Country_Name
+
+                                             1       AU       Australia
+                                             2       UK       United Kingdom
+                                             3       US       United States
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026    10
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        ORION.SALES            Observations          14
+                          Member Type          DATA                   Variables             9
+                          Engine               PARQUET                Indexes               0
+                          Created              12/27/2026 06:39:17    Observation Length    88
+                          Last Modified        12/27/2026 06:39:17    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                         Data Set Page Size  8192
+                                         Max Obs per Page    92
+                                         Filename            ././sales.parquet
+                                         Release Created     1.5.149
+                                         Host Created        LINUX
+                                         Inode Number        3704744
+                                         Access Permission   rw-r--r--
+                                         File Size (bytes)   7690
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable       Type    Len    Format
+
+                                       8    Birth_Date     Num       8    DATE9.
+                                       7    Country        Char      2
+                                       1    Employee_ID    Num       8
+                                       2    First_Name     Char     12
+                                       4    Gender         Char      1
+                                       9    Hire_Date      Num       8    DATE9.
+                                       6    Job_Title      Char     22
+                                       3    Last_Name      Char     15
+                                       5    Salary         Num       8
+
+
+                                                   The Jenner System               06:39 Sunday, December 27, 2026    11
+
+        Employee_   First_                                                                         Birth_
+  Obs       ID      Name        Last_Name    Gender   Salary   Job_Title              Country        Date   Hire_Date
+
+    1     120102    Tom         Zhou           M      108255   Sales Manager            AU      11AUG1969   01JUN1993
+    2     120103    Wilson      Dawes          M       87975   Sales Manager            AU      22JAN1949   01JAN1974
+    3     120121    Irenie      Elvish         F       26600   Sales Rep. II            AU      02AUG1944   01JAN1974
+    4     120122    Christina   Ngan           F       27475   Sales Rep. II            AU      27JUL1954   01JUL1978
+    5     120123    Kimiko      Hotstone       F       26190   Sales Rep. I             AU      28SEP1964   01OCT1985
+    6     120124    Lucian      Daymond        M       26480   Sales Rep. I             AU      13MAR1969   01JUN1979
+    7     120125    Fong        Hofmeister     M       32040   Sales Rep. IV            AU      20FEB1944   01FEB1990
+    8     120126    Satyakam    Denny          M       26780   Sales Rep. II            AU      18FEB1974   01OCT1992
+    9     120127    Sharryn     Clarkson       F       28100   Sales Rep. II            us      19JUN1974   01FEB1989
+   10     120128    Monica      Kletschkus     F       30890   Sales Rep. IV            US      21MAY1954   01JAN1991
+   11     120129    Alvin       Roebuck        M       30070   Sales Rep. III           US      15JAN1969   01OCT1996
+   12     120130    Kareen      Billington     F       24025   Sales Rep. I             UK      05JUL1959   01DEC1995
+   13     120131    Marcel      Haskett        M           .   Senior Sales Manager     UK      30NOV1964   01MAR2002
+   14     120132    Rosie       Gaebler        F      111850   Chief Sales Officer      UK      04MAR1949   01JAN2003
+
