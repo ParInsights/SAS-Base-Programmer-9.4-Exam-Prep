@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_accessing_libraries",
+  "source_file": "P1_AccessingData.sas",
+  "source_blob_sha": "60b8969caee2a608536589cdeb24139dd1b783c4",
+  "source_commit": "01bff9245fac3e42ae42708b929d0c4016cd4e04",
+  "notes": "Unmodified copy of the closing LIBNAME/CONTENTS/PRINT snippets, path set to current folder; autoexec adds a small stand-in orion library (same column names) because the Orion practice files are not in the repo."
+}

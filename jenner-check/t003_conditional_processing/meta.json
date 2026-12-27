@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_conditional_processing",
+  "source_file": "P1_ManipulatingData.sas",
+  "source_blob_sha": "248f1f45b8c904c96a8f3d402bad79f5403a1792",
+  "source_commit": "01bff9245fac3e42ae42708b929d0c4016cd4e04",
+  "notes": "Unmodified copy of sections 2-5 (IF/ELSE, DO groups, LENGTH, SELECT), lines 123-end; autoexec adds a small stand-in orion library (same column names) because the Orion practice files are not in the repo."
+}

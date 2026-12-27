@@ -1,0 +1,357 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the Orion practice library is not in this repo: a small stand-in library with the same column names */
+5          libname orion ".";
+NOTE: Libref ORION was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_65b8d1125e1c4ddd96b5eb0815b189d7
+6
+7          data orion.sales;
+8             length Employee_ID 8 First_Name $ 12 Last_Name $ 15 Gender $ 1 Salary 8
+9                    Job_Title $ 22 Country $ 2 Birth_Date 8 Hire_Date 8;
+10            format Birth_Date Hire_Date date9.;
+11            input Employee_ID First_Name $ Last_Name $ Gender $ Salary Job_Title & Country $ Birth_Date :date9. Hire_Date :date9.;
+12         datalines;
+27         ;
+28         run;
+
+NOTE: The data set ORION.SALES has 14 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data orion.staff;
+31            length Employee_ID 8 Salary 8 Birth_Date 8;
+32            format Birth_Date date9.;
+33            input Employee_ID Salary Birth_Date :date9.;
+34         datalines;
+41         ;
+42         run;
+
+NOTE: The data set ORION.STAFF has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         data orion.customer;
+45            length Customer_Name $ 22 Birth_Date 8;
+46            format Birth_Date date9.;
+47            input Customer_Name & Birth_Date :date9.;
+48         datalines;
+55         ;
+56         run;
+
+NOTE: The data set ORION.CUSTOMER has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         data orion.customer_dim;
+59            length Customer_ID 8 Customer_Name $ 22 Customer_FirstName $ 12 Customer_LastName $ 15
+60                   Customer_Gender $ 1 Customer_Country $ 2 Customer_Group $ 30 Customer_Age_Group $ 12
+61                   Customer_Type $ 36 Customer_BirthDate 8 Customer_Age 8;
+62            format Customer_BirthDate date9.;
+63            infile datalines dlm='|';
+64            input Customer_ID Customer_FirstName $ Customer_LastName $ Customer_Gender $ Customer_Country $
+65                  Customer_Group $ Customer_Age_Group $ Customer_Type $ Customer_BirthDate :date9. Customer_Age;
+66            Customer_Name = catx(' ', Customer_FirstName, Customer_LastName);
+67         datalines;
+75         ;
+76         run;
+
+NOTE: The data set ORION.CUSTOMER_DIM has 7 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         data orion.nonsales;
+79            length Employee_ID 8 First $ 12 Last $ 15 Gender $ 1;
+80            input Employee_ID First $ Last $ Gender $;
+81         datalines;
+87         ;
+88         run;
+
+NOTE: The data set ORION.NONSALES has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         data orion.country;
+91            length Country $ 2 Country_Name $ 20;
+92            input Country $ Country_Name &;
+93         datalines;
+97         ;
+98         run;
+
+NOTE: The data set ORION.COUNTRY has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100        /****************************************************
+101        Lesson 4: Producing Detail Reports
+102        *****************************************************/
+103
+104
+105        /****************************
+106         1. Subsetting Report Data */
+107
+108        /* Basic Subsetting Your Report */
+109        PROC PRINT DATA=orion.sales;
+110           VAR Last_Name First_Name Salary; /* specify the variables to include and list them in the order in which they are to be displayed */
+111           SUM Salary; /* calculate and display report totals for the requested numeric variables */
+112        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        /* Selecting Observations */
+115        PROC PRINT DATA=orion.sales noobs;
+116           VAR Last_Name First_Name Salary Country;
+117           WHERE Country='AU' and Salary<25500; /* subsets the observations in a report,  the output contains only the observations that meet the conditions */
+118        RUN;
+NOTE: No observations were selected from data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119
+120        /* Using the CONTAINS Operator */
+121        PROC PRINT DATA=orion.sales noobs;
+122           VAR Last_Name First_Name Country Job_Title;
+123           WHERE Country='AU' and Job_Title CONTAINS 'Rep';
+124        RUN;
+
+NOTE: There were 6 observations read from the data set ORION.SALES.
+      WHERE (Country='AU') and (Job_Title contains 'Rep');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125
+126        /* Using the IN Operator */
+127        PROC PRINT DATA=orion.sales noobs;
+128           VAR Last_Name First_Name Country Job_Title;
+129           WHERE Country IN ('AU','UK','US');
+130        RUN;
+
+NOTE: There were 13 observations read from the data set ORION.SALES.
+      WHERE Country in ('AU', 'UK', 'US');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131
+132        /* Subsetting Observations and Replacing the Obs Column */
+133        PROC PRINT DATA=orion.customer_dim;
+134           WHERE Customer_Age=21;
+135           ID Customer_ID; /*  specify a variable to print at the beginning of the row instead of an observation number */
+136           VAR Customer_Name
+137               Customer_Gender Customer_Country
+138               Customer_Group Customer_Age_Group
+139               Customer_Type;
+140        RUN;
+
+NOTE: There were 3 observations read from the data set ORION.CUSTOMER_DIM.
+      WHERE Customer_Age=21;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141
+142
+143        /*************************************
+144         2. Sorting and Grouping Report Data */
+145
+146        /* Sorting a Data Set BY One variable*/
+147        PROC SORT DATA=orion.sales
+148                  OUT=work.sales_sort; /* specify an output data set */
+149           BY Salary; /* variables in the input data set whose values are used to sort the data; by default, SAS sorts in ascending order */
+150        RUN;
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.SALES_SORT has 14 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        PROC PRINT DATA=work.sales_sort;
+153        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.SALES_SORT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154
+155        /* Sorting a Data Set by Multiple Variables */
+156        PROC SORT DATA=orion.sales
+157                  OUT=work.sales2;
+158           BY Country descending Salary; /*  sort by Country ASC, and by Salary DESC */
+159        RUN;
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.SALES2 has 14 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160
+161        PROC PRINT DATA=work.sales2;
+162        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.SALES2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+163
+164        /* Grouping Observations in Reports */
+165        PROC SORT DATA=orion.sales
+166                  OUT=work.sales2;
+167           BY Country descending Salary;
+168        RUN;
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: The data set WORK.SALES2 has 14 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+169
+170        PROC PRINT DATA=work.sales2;
+171           BY Country; /* display observations grouped by a particular variable or variables */
+172        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.SALES2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+173
+174
+175        /***********************
+176        3. Enhancing Reports */
+177
+178        /* Displaying Titles and Footnotes in a Report */
+179        TITLE1 'Orion Star Sales Staff'; /* title - line 1; up to 10 lines of titles */
+180        TITLE2 'Salary Report';
+181        FOOTNOTE1 'Confidential'; /* footnote - line 1; up to 10 lines of footnotes */
+182
+183        PROC PRINT DATA=orion.sales;
+184           VAR Employee_ID Last_Name Salary;
+185        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+186
+187        PROC PRINT DATA=orion.sales;
+188           VAR Employee_ID First_Name Last_Name Job_Title Hire_Date;
+189        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+190
+191        /* Changing and Canceling Titles and Footnotes */
+192        TITLE1 'Orion Star Sales Staff';
+193        TITLE2 'Salary Report';
+194        FOOTNOTE1 'Confidential';
+195
+196        PROC PRINT DATA=orion.sales;
+197           VAR Employee_ID Last_Name Salary;
+198        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200        TITLE1 'Employee Information';
+201        PROC PRINT DATA=orion.sales;
+202           VAR Employee_ID First_Name Last_Name Job_Title Hire_Date;
+203        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204
+205        /* Displaying Labels in a Report */
+206        TITLE1 'Orion Star Sales Staff';
+207        TITLE2 'Salary Report';
+208        FOOTNOTE1 'Confidential';
+209
+210        PROC PRINT DATA=orion.sales label;
+211           VAR Employee_ID Last_Name Salary;
+212           LABEL Employee_ID = 'Sales ID' /* define temporary labels to display in the report instead of variable names */
+213                 Last_Name = 'Last Name'
+214                 Salary = 'Annual Salary';
+215        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+216        TITLE; /*  use a null TITLE statement to cancel all titles */
+217        FOOTNOTE; /*  use a null FOOTNOTE statement to cancel all titles */
+218
+219        /* Displaying Split Labels for Columns in a Report */
+220        TITLE1 'Orion Star Sales Staff';
+221        TITLE2 'Salary Report';
+222        FOOTNOTE1 'Confidential';
+223
+224        PROC PRINT DATA=orion.sales SPLIT='*';
+225           VAR Employee_ID Last_Name Salary;
+226           LABEL Employee_ID = 'Sales ID' /* define temporary labels to display in the report instead of variable names */
+227                 Last_Name = 'Last Name'
+228                 Salary = 'Annual*Salary'; /* add split char '*' (line brake), use for long labels to line brakes */
+229        RUN;
+
+NOTE: There were 14 observations read from the data set ORION.SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+230        TITLE; /*  use a null TITLE statement to cancel all titles */
+231        FOOTNOTE; /*  use a null FOOTNOTE statement to cancel all titles */

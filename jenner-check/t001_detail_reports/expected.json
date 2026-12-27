@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-27T06:39:26.950410Z",
+  "_captured_run_id": "r_65b8d1125e1c4ddd96b5eb0815b189d7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.SALES_SORT has 14 observations",
+    "The data set WORK.SALES2 has 14 observations",
+    "PROCEDURE PRINT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
